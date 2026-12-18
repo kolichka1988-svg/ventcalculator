@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f6feb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Вент-учёт">
+<title>Площадь воздуховодов и фасонины</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6f8;--card:#fff;--tx:#1b1f24;--mu:#6a7380;--ac:#1f6feb;--bd:#dde1e7;--sel:#e8f1ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171b;--card:#1d2127;--tx:#e8ebef;--mu:#99a2ae;--ac:#5b9dff;--bd:#2f353d;--sel:#1f2a3a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.w{max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:0 0 12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.p{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.i{border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--mu);padding:8px 2px;font-size:12px;line-height:1.2;text-align:center;cursor:pointer}
+.i svg{width:100%;max-width:56px;height:auto;display:block;margin:0 auto 4px}
+.i.on{border-color:var(--ac);background:var(--sel);color:var(--tx)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ch button,.sg button{padding:8px 12px;border:2px solid var(--bd);border-radius:20px;background:var(--card);color:var(--mu);font-size:14px}
+.ch button.on,.sg button.on{border-color:var(--ac);background:var(--sel);color:var(--tx)}
+.sg{display:flex;gap:8px}
+.sg button{flex:1;border-radius:10px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.b{padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:16px;font-weight:600;width:100%;margin-top:12px}
+.b.s{background:var(--sel);color:var(--ac)}
+.pv{background:var(--sel);border-radius:10px;padding:10px;margin-top:12px}
+.r{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.r svg{width:36px;height:36px;flex:none;color:var(--mu)}
+.r div{flex:1;min-width:0}
+.r small{color:var(--mu)}
+.x{background:none;border:0;color:var(--mu);font-size:22px;padding:4px 8px;width:auto;margin:0}
+.t{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding-top:12px}
+.e{color:var(--mu);text-align:center;padding:8px}
+.n{color:var(--mu);font-size:12px;margin:10px 0 0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="w">
+<h1>Площадь воздуховодов и фасонины</h1>
+
+<div class="c">
+<div class="p" id="p"></div>
+<div class="ch" id="ch"></div>
+<div class="g" id="f"></div>
+<div style="margin-top:10px"><label>Кол-во, шт</label><input id="q" type="text" inputmode="decimal" value="1"></div>
+<div class="g">
+<div><label>Цена, ₽</label><input id="pr" type="text" inputmode="decimal" placeholder="0"></div>
+<div><label>Цена за</label><div class="sg" id="pu"><button data-u="м²">м²</button><button data-u="шт">шт</button></div></div>
+</div>
+<div class="pv" id="pv"></div>
+<button class="b" id="add">Добавить в список</button>
+</div>
+
+<div class="c">
+<div id="rows"></div>
+<div class="t" id="ta"></div>
+<div class="t" id="tot"></div>
+<div class="g" id="dl" style="display:none"><button class="b s" id="pdf" style="margin-top:0">Скачать PDF</button><button class="b s" id="xl" style="margin-top:0">Скачать Excel</button></div>
+<button class="b s" id="cp">Скопировать список</button>
+<button class="b s" id="clr">Очистить список</button>
+<p class="n">Размеры в мм, длина воздуховодов в м, остальные длины в мм. Площадь — наружная поверхность одного изделия × количество. Радиус отвода принят равным диаметру (у прямоугольного — ширине). Площади переходов, врезок, тройников, зонтов и уток рассчитаны по геометрическим формулам и могут слегка отличаться от расчётов других программ.</p>
+</div>
+</div>
+
+<script>
+var PI=Math.PI,sq=Math.sqrt,rad=function(x){return x*PI/180};
+var K={D:["Диаметр Ø, мм","Ø"],D1:["Диаметр Ø1, мм","Ø1"],D2:["Диаметр Ø2, мм","Ø2"],W:["Ширина Ш, мм","Ш"],W1:["Ширина Ш1, мм","Ш1"],W2:["Ширина Ш2, мм","Ш2"],H:["Высота В, мм","В"],H1:["Высота В1, мм","В1"],H2:["Высота В2, мм","В2"],G:["Глубина Г, мм","Г"],L:["Длина Д, мм","Д"],Lm:["Длина Д, м","Д","м"],L1:["Длина Д1, мм","Д1"],L2:["Длина Д2, мм","Д2"],U:["Угол У, °","У","°"],C:["Смещение С, мм","С"],P:["Полка П, мм","П"],HZ:["Высота, мм","Выс"]};
+var G=[
+{g:"Воздуховод",d:'<ellipse cx="14" cy="32" rx="6" ry="14"/><path d="M14 18h36M14 46h36M50 18a6 14 0 0 1 0 28"/>',v:[
+ {n:"Круглый",f:["D","Lm"],a:function(v){return PI*v.D/1e3*v.Lm}},
+ {n:"Прямоугольный",f:["W","H","Lm"],a:function(v){return 2*(v.W+v.H)/1e3*v.Lm}}]},
+{g:"Отвод",d:'<path d="M10 40h14a16 16 0 0 0 16-16V10M10 54h14a30 30 0 0 0 30-30V10"/>',v:[
+ {n:"Круглый",f:["D","U"],a:function(v){return PI*v.D/1e3*(v.D/1e3)*rad(v.U)}},
+ {n:"Прямоугольный",f:["W","H","U"],a:function(v){return 2*(v.W+v.H)/1e3*(v.W/1e3)*rad(v.U)}}]},
+{g:"Переход",d:'<path d="M8 14v36M56 24v16M8 14l48 10M8 50l48-10"/>',v:[
+ {n:"Кр → Кр",f:["D1","D2","L"],a:function(v){return PI*(v.D1+v.D2)/2*sq(v.L*v.L+Math.pow((v.D1-v.D2)/2,2))/1e6}},
+ {n:"Кр → Пр",f:["D","W","H","L"],a:function(v){return(PI*v.D+2*(v.W+v.H))/2*v.L/1e6}},
+ {n:"Пр → Пр",f:["W1","H1","W2","H2","L"],a:function(v){return(v.W1+v.H1+v.W2+v.H2)*v.L/1e6}}]},
+{g:"Врезка",d:'<path d="M6 56h52M6 36h18V14h16v22h18M6 36v20M58 36v20"/>',v:[
+ {n:"Прямая кр.",f:["D","L"],a:function(v){return PI*v.D*v.L/1e6}},
+ {n:"Прямая пр.",f:["W","G","L"],a:function(v){return 2*(v.W+v.G)*v.L/1e6}},
+ {n:"С воротником кр.",f:["D1","D2","L"],a:function(v){return PI*(v.D1+v.D2)/2*sq(v.L*v.L+Math.pow((v.D1-v.D2)/2,2))/1e6}},
+ {n:"С воротником пр.",f:["W","G","L","D"],a:function(v){return(2*(v.W+v.G)+PI*v.D)/2*v.L/1e6}}]},
+{g:"Тройник",d:'<path d="M6 36h18V10M40 10v26h18M6 52h52M6 36v16M58 36v16"/>',v:[
+ {n:"Круглый",f:["D1","L1","D2","L2"],a:function(v){return PI*(v.D1*v.L1+v.D2*v.L2)/1e6}},
+ {n:"Кр. с пр. врезкой",f:["D","L1","W","G","L2"],a:function(v){return(PI*v.D*v.L1+2*(v.W+v.G)*v.L2)/1e6}},
+ {n:"Прямоугольный",f:["L1","W1","H1","L2","W2","H2"],a:function(v){return 2*((v.W1+v.H1)*v.L1+(v.W2+v.H2)*v.L2)/1e6}},
+ {n:"Пр. с кр. врезкой",f:["L1","W","H","L2","D"],a:function(v){return(2*(v.W+v.H)*v.L1+PI*v.D*v.L2)/1e6}}]},
+{g:"Заглушка",d:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/>',v:[
+ {n:"Круглая",f:["D"],a:function(v){return PI*v.D*v.D/4e6}},
+ {n:"Прямоугольная",f:["W","H"],a:function(v){return v.W*v.H/1e6}}]},
+{g:"Зонт",d:'<path d="M6 32L32 10l26 22zM26 32v22M38 32v22"/>',v:[
+ {n:"Островной",f:["L1","W1","L2","W2","HZ"],a:function(v){var sa=sq(v.HZ*v.HZ+Math.pow((v.W1-v.W2)/2,2)),sb=sq(v.HZ*v.HZ+Math.pow((v.L1-v.L2)/2,2));return((v.L1+v.L2)*sa+(v.W1+v.W2)*sb)/1e6}},
+ {n:"Пристенный",f:["L","W","H","P"],a:function(v){return(v.L*sq(v.W*v.W+v.H*v.H)+v.W*v.H+v.P*(v.L+2*v.W))/1e6}}]},
+{g:"Утка",d:'<path d="M6 16h16l20 22h16M6 30h12l20 22h20"/>',v:[
+ {n:"Круглая",f:["D","L","C"],a:function(v){return PI*v.D*sq(v.L*v.L+v.C*v.C)/1e6}},
+ {n:"Прямоугольная",f:["W","H","L","C"],a:function(v){return 2*(v.W+v.H)*sq(v.L*v.L+v.C*v.C)/1e6}}]}
+];
+function svg(d){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var $=function(i){return document.getElementById(i)},gi=0,vi=0,pu="м²",list=[],pr={};
+try{list=JSON.parse(localStorage.getItem("vw3_list")||"[]");pr=JSON.parse(localStorage.getItem("vw3_pr")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("vw3_list",JSON.stringify(list));localStorage.setItem("vw3_pr",JSON.stringify(pr))}catch(e){}}
+function f2(x){return x.toFixed(2).replace(".",",")}
+function money(x){return x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g," ").replace(".",",")+" ₽"}
+function num(x){return String(Math.round(x*100)/100).replace(".",",")}
+function pn(s){return parseFloat(String(s).replace(",","."))}
+function cost(r){return r.p*(r.u=="м²"?r.a:r.q)}
+var h="";G.forEach(function(g,i){h+='<button class="i" data-i="'+i+'">'+svg(g.d)+g.g+'</button>'});$("p").innerHTML=h;
+function build(){
+ var g=G[gi],v=g.v[vi],o="";
+ document.querySelectorAll(".i").forEach(function(b){b.classList.toggle("on",+b.dataset.i==gi)});
+ $("ch").innerHTML=g.v.map(function(x,i){return '<button data-v="'+i+'" class="'+(i==vi?"on":"")+'">'+x.n+'</button>'}).join("");
+ document.querySelectorAll("#ch button").forEach(function(b){b.onclick=function(){vi=+b.dataset.v;build()}});
+ v.f.forEach(function(k){
+  if(k=="U")o+='<div><label>'+K.U[0]+'</label><select data-k="U"><option>15</option><option>30</option><option>45</option><option>60</option><option selected>90</option></select></div>';
+  else o+='<div><label>'+K[k][0]+'</label><input type="text" inputmode="decimal" data-k="'+k+'"></div>'});
+ $("f").innerHTML=o;
+ document.querySelectorAll("#f input,#f select").forEach(function(e){e.oninput=prev;e.onchange=prev});
+ var m=pr[gi+"_"+vi];pu=m?m.u:pu;$("pr").value=m?m.p:"";
+ document.querySelectorAll("#pu button").forEach(function(b){b.classList.toggle("on",b.dataset.u==pu)});
+ prev()}
+function vals(){var v={},ok=true;document.querySelectorAll("#f input,#f select").forEach(function(e){var x=pn(e.value);if(!(x>0))ok=false;v[e.dataset.k]=x});return ok?v:null}
+function calc(){var v=vals();if(!v)return null;var d=G[gi].v[vi],q=pn($("q").value)||0,p=pn($("pr").value)||0;
+ var s=d.f.map(function(k){return K[k][1]+v[k]+(K[k][2]||"")}).join(" ");
+ return{g:gi,v:vi,s:s,q:q,p:p,u:pu,a:d.a(v)*q}}
+function prev(){var r=calc();$("pv").innerHTML=r?"S = <b>"+f2(r.a)+" м²</b><br>Стоимость: <b>"+money(cost(r))+"</b>":"Заполните размеры"}
+function draw(){var h="",S=0,A=0;
+ list.forEach(function(r,i){var c=cost(r);S+=c;A+=r.a;var g=G[r.g];
+  h+='<div class="r">'+svg(g.d)+'<div>'+g.g+" "+g.v[r.v].n.toLowerCase()+" "+r.s+'<br><small>'+num(r.q)+" шт · "+f2(r.a)+" м² · "+money(r.p)+" за "+r.u+'</small></div><b>'+money(c)+'</b><button class="x" data-i="'+i+'">×</button></div>'});
+ $("rows").innerHTML=h||'<div class="e">Список пуст. Добавьте выполненные работы.</div>';
+ $("ta").innerHTML=list.length?"<span>Общая площадь</span><span>"+f2(A)+" м²</span>":"";
+ $("tot").innerHTML=list.length?"<span>Итого</span><span>"+money(S)+"</span>":"";
+ document.querySelectorAll(".x").forEach(function(b){b.onclick=function(){list.splice(+b.dataset.i,1);save();draw()}})}
+document.querySelectorAll(".i").forEach(function(b){b.onclick=function(){gi=+b.dataset.i;vi=0;build()}});
+document.querySelectorAll("#pu button").forEach(function(b){b.onclick=function(){pu=b.dataset.u;document.querySelectorAll("#pu button").forEach(function(x){x.classList.toggle("on",x.dataset.u==pu)});prev()}});
+$("q").oninput=prev;$("pr").oninput=prev;
+$("add").onclick=function(){var r=calc();if(!r||!(r.q>0))return;list.push(r);pr[gi+"_"+vi]={p:r.p,u:r.u};save();draw();$("q").value=1;document.querySelectorAll("#f input").forEach(function(e){e.value=""});prev()};
+$("clr").onclick=function(){var b=$("clr");if(b.dataset.a){list=[];save();draw();b.textContent="Очистить список";delete b.dataset.a}else{b.dataset.a=1;b.textContent="Нажмите ещё раз для очистки"}};
+$("cp").onclick=function(){var S=0,A=0,t=list.map(function(r,i){var c=cost(r),g=G[r.g];S+=c;A+=r.a;return(i+1)+". "+g.g+" "+g.v[r.v].n.toLowerCase()+" "+r.s+" — "+num(r.q)+" шт, "+f2(r.a)+" м², "+money(c)}).join("\n")+"\nПлощадь: "+f2(A)+" м²\nИтого: "+money(S);
+ try{navigator.clipboard.writeText(t).then(function(){$("cp").textContent="Скопировано ✓"},function(){$("cp").textContent="Не удалось скопировать"})}catch(e){$("cp").textContent="Не удалось скопировать"}
+ setTimeout(function(){$("cp").textContent="Скопировать список"},1800)};
+var dl={save:function(o){return new Promise(function(res,rej){
+ var pdf=/\.pdf$/.test(o.filename),mt=pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",bl=new Blob([o.data],{type:mt});
+ try{var fl=new File([bl],o.filename,{type:mt});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl]}).then(function(){res({status:"saved"})},function(e){rej({code:e&&e.name=="AbortError"?"declined":"unavailable"})});return}}catch(e){}
+ var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);res({status:"saved"})})}};
+$("dl").style.display="grid";
+function stamp(){return new Date().toLocaleDateString("ru-RU")}
+function rowsData(){return list.map(function(r,i){var g=G[r.g];return{n:i+1,t:g.g+" "+g.v[r.v].n.toLowerCase(),s:r.s,q:r.q,a:r.a,p:r.p,u:r.u,c:cost(r)}})}
+function say(id,t,back){var b=$(id);b.textContent=t;setTimeout(function(){b.textContent=back},2200)}
+function send(id,back,name,data){dl.save({filename:name,data:data}).then(function(){say(id,"Готово ✓",back)},function(e){say(id,e&&e.code=="declined"?"Отменено":"Не удалось сохранить",back)})}
+$("xl").onclick=function(){var b="Скачать Excel";
+ if(!list.length)return say("xl","Список пуст",b);
+ if(!window.XLSX)return say("xl","Библиотека не загрузилась",b);
+ var d=rowsData(),n=d.length,a=[["Учёт монтажа вентиляции"],["Дата: "+stamp()],[],["№","Изделие","Размеры","Кол-во, шт","Площадь, м²","Цена, ₽","Цена за","Сумма, ₽"]];
+ d.forEach(function(r){a.push([r.n,r.t,r.s,r.q,r.a,r.p,r.u,r.c])});
+ a.push([]);a.push(["Итого"]);
+ var ws=XLSX.utils.aoa_to_sheet(a),A=0,S=0,t=6+n;
+ d.forEach(function(r,k){var i=5+k;A+=r.a;S+=r.c;
+  ws["E"+i].z="0.00";ws["F"+i].z="#,##0.00";
+  ws["H"+i]={t:"n",v:r.c,z:"#,##0.00",f:"IF(G"+i+"=\"м²\",F"+i+"*E"+i+",F"+i+"*D"+i+")"}});
+ ws["E"+t]={t:"n",v:A,z:"0.00",f:"SUM(E5:E"+(4+n)+")"};
+ ws["H"+t]={t:"n",v:S,z:"#,##0.00",f:"SUM(H5:H"+(4+n)+")"};
+ ws["!ref"]="A1:H"+t;
+ ws["!cols"]=[{wch:5},{wch:26},{wch:24},{wch:11},{wch:13},{wch:12},{wch:9},{wch:14}];
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Список");
+ send("xl",b,"Список монтажа.xlsx",XLSX.write(wb,{bookType:"xlsx",type:"array"}))};
+$("pdf").onclick=function(){var b="Скачать PDF";
+ if(!list.length)return say("pdf","Список пуст",b);
+ if(!(window.jspdf&&window.jspdf.jsPDF))return say("pdf","Библиотека не загрузилась",b);
+ var d=rowsData(),W=1240,H=1754,M=70,cw=[50,470,90,130,170,190],ex=[],pg=[],c,t,y,s=M,A=0,S=0,F="system-ui,Arial,sans-serif";
+ cw.forEach(function(w){ex.push(s);s+=w});
+ function cell(x,j,by){t.textAlign=j<2?"left":"right";t.fillText(x,j<2?ex[j]+10:ex[j]+cw[j]-10,by)}
+ function wrap(x,w){var ws=x.split(" "),ls=[],cur="";ws.forEach(function(z){var tr=cur?cur+" "+z:z;if(t.measureText(tr).width>w&&cur){ls.push(cur);cur=z}else cur=tr});if(cur)ls.push(cur);return ls}
+ function np(){c=document.createElement("canvas");c.width=W;c.height=H;t=c.getContext("2d");t.fillStyle="#fff";t.fillRect(0,0,W,H);pg.push(c);y=M;
+  if(pg.length==1){t.fillStyle="#1b1f24";t.font="bold 44px "+F;t.textAlign="left";t.fillText("Учёт монтажа вентиляции",M,y+44);t.fillStyle="#6a7380";t.font="26px "+F;t.fillText("Дата: "+stamp(),M,y+88);y+=130}
+  t.fillStyle="#e8f1ff";t.fillRect(M,y,1100,50);t.fillStyle="#1b1f24";t.font="bold 22px "+F;
+  ["№","Изделие и размеры","Кол-во, шт","S, м²","Цена","Сумма"].forEach(function(x,j){cell(x,j,y+33)});y+=50}
+ np();
+ d.forEach(function(r){A+=r.a;S+=r.c;t.font="24px "+F;var ls=wrap(r.t+" "+r.s,cw[1]-20),h=ls.length*32+20;
+  if(y+h>H-M-60){np();t.font="24px "+F}
+  t.fillStyle="#1b1f24";cell(String(r.n),0,y+34);ls.forEach(function(l,k){cell(l,1,y+34+k*32)});
+  cell(num(r.q),2,y+34);cell(f2(r.a),3,y+34);cell(num(r.p)+" ₽/"+r.u,4,y+34);
+  t.font="bold 24px "+F;cell(money(r.c),5,y+34);
+  t.strokeStyle="#dde1e7";t.lineWidth=1;t.beginPath();t.moveTo(M,y+h);t.lineTo(M+1100,y+h);t.stroke();y+=h});
+ if(y+130>H-M)np();
+ y+=20;t.fillStyle="#1b1f24";t.font="bold 28px "+F;cell("Общая площадь: "+f2(A)+" м²",5,y+30);t.font="bold 36px "+F;cell("Итого: "+money(S),5,y+84);
+ pg.forEach(function(cv,k){var u=cv.getContext("2d");u.fillStyle="#6a7380";u.font="20px "+F;u.textAlign="center";u.fillText("Стр. "+(k+1)+" из "+pg.length,W/2,H-30)});
+ var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+ pg.forEach(function(cv,k){if(k)doc.addPage();doc.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297)});
+ send("pdf",b,"Список монтажа.pdf",doc.output("arraybuffer"))};
+build();draw();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
