@@ -10,7 +10,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VENTInstaller">
-<title>VENTInstaller</title>
+<title>VENTInstaller — калькулятор площади воздуховодов и фасонины</title>
+<meta name="description" content="Онлайн-калькулятор площади воздуховодов и фасонных изделий для монтажников вентиляции: отводы, переходы, врезки, тройники, заглушки, зонты, утки. Расчёт по ВСН 353-86, стоимость работ, PDF и Excel, работа без интернета.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VENTInstaller — калькулятор для монтажников вентиляции">
+<meta property="og:description" content="Онлайн-калькулятор площади воздуховодов и фасонных изделий для монтажников вентиляции: отводы, переходы, врезки, тройники, заглушки, зонты, утки. Расчёт по ВСН 353-86, стоимость работ, PDF и Excel, работа без интернета.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f6f8;--card:#fff;--tx:#1b1f24;--mu:#6a7380;--ac:#1f6feb;--bd:#dde1e7;--sel:#e8f1ff}
@@ -44,24 +48,68 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
 .t{display:flex;justify-content:space-between;font-size:17px;font-weight:700;padding-top:12px}
 .e{color:var(--mu);text-align:center;padding:8px}
 .n{color:var(--mu);font-size:12px;margin:10px 0 0}
+.i svg *{stroke-linejoin:round;stroke-linecap:round}
+.i svg .mb{fill:url(#gm);stroke:#6b7a8c;stroke-width:1.2}
+.i svg .ml{fill:url(#gl);stroke:#6b7a8c;stroke-width:1.2}
+.i svg .md{fill:url(#gd);stroke:#5d6b7c;stroke-width:1.2}
+.i svg .mm{fill:url(#gs);stroke:#6b7a8c;stroke-width:1.2}
+.i svg .mh{fill:none;stroke:#fff;opacity:.8;stroke-width:2}
+.i svg .mk{fill:none;stroke:#7b8794;stroke-width:1.3}
+.iso .ic{flex:1;display:flex;flex-direction:column;gap:6px}.iso .ic button{flex:none}.ip{padding:6px;font-size:14px;text-align:center}
 .iso{display:flex;gap:8px}.iso button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--mu);font-size:12px}.iso button svg{width:28px;height:28px}.iso button.on{border-color:var(--ac);background:var(--sel);color:var(--tx)}
 .sc{overflow-x:auto}.lt{width:100%;border-collapse:collapse;font-size:13px}.lt th{color:var(--mu);font-weight:400;text-align:right;padding:4px 4px;white-space:nowrap}.lt td{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:top}.lt th:first-child,.lt td:first-child{text-align:left}.lt small{color:var(--mu)}
 #im{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--card)}
-#im svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px;color:var(--tx)}
+#im svg{width:100%;height:100px;display:block;background:var(--bg);border-radius:10px;color:var(--tx)}
+
+html{scroll-behavior:smooth}
+.sw{max-width:960px;margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px}
+.nav nav{display:flex;gap:14px;font-size:14px}.nav a{color:var(--mu);text-decoration:none}
+.hero{padding:20px 0 28px}.hero h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+.hero p{color:var(--mu);font-size:17px;margin:0 0 18px;max-width:640px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--ac);color:#fff;font-weight:600;text-decoration:none}
+.cta.s{background:var(--sel);color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.chips li{padding:6px 12px;border:1px solid var(--bd);border-radius:20px;font-size:13px;color:var(--mu);background:var(--card)}
+section.site{padding:28px 0}section.site h2{font-size:22px;margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.fc p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.st ol{margin:8px 0 0;padding-left:20px;color:var(--mu);font-size:14px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mu);font-size:14px}
+footer.site{padding:20px 0 8px;color:var(--mu);font-size:13px;text-align:center}
+.siteh{font-size:22px;margin:0 0 12px}.apph{display:none}
+.app .apph{display:block}.app .siteh{display:none}.app .site{display:none!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.className="app"}catch(e){}</script>
 </head>
 <body>
-<div class="w">
-<h1>VENTInstaller</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".5" stop-color="#c5cfdb"/><stop offset="1" stop-color="#8794a6"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ec"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7788"/><stop offset="1" stop-color="#2f3846"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab5c3"/><stop offset="1" stop-color="#6f7c8e"/></linearGradient>
+</defs></svg>
+<header class="site"><div class="sw nav"><b>VENTInstaller</b><nav><a href="#features">Возможности</a><a href="#install">Установка</a><a href="#faq">Вопросы</a></nav></div></header>
+<section class="site hero"><div class="sw">
+<h1>Калькулятор площади воздуховодов и фасонины</h1>
+<p>Считайте площадь, стоимость и объём работ по монтажу вентиляции прямо на объекте. Итоговый список — в PDF или Excel за пару нажатий.</p>
+<div class="btns"><a class="cta" href="#calc">Открыть калькулятор</a><a class="cta s" href="#install">Установить на телефон</a></div>
+<ul class="chips"><li>Воздуховоды и фасонина</li><li>Расчёт по ВСН 353-86</li><li>PDF и Excel</li><li>Работает без интернета</li></ul>
+</div></section>
+<div class="w" id="calc">
+<h1 class="apph">VENTInstaller</h1><h2 class="siteh">Калькулятор</h2>
 
 <div class="c">
 <div class="p" id="p"></div>
 <div class="ch" id="ch"></div>
-<div id="im" style="margin-top:12px"></div>
+<div id="im" style="margin-top:8px"></div>
 <div class="g" id="f"></div>
-<div style="margin-top:10px"><label>Изоляция (повторное нажатие снимает выбор)</label><div class="iso" id="isb"></div></div>
+<div style="margin-top:10px"><label>Изоляция: нажмите, чтобы выбрать (повторно — снять). Её цена добавится к основной</label><div class="iso" id="isb"></div></div>
 <div style="margin-top:10px"><label>Кол-во, шт</label><input id="q" type="text" inputmode="decimal" value="1"></div>
 <div class="g">
 <div><label>Цена, ₽</label><input id="pr" type="text" inputmode="decimal" placeholder="0"></div>
@@ -72,13 +120,13 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
 </div>
 
 <div class="c">
-<label>Оборудование — ввод вручную</label>
+<label>Добавить своё</label>
 <input id="mn" type="text" placeholder="Название, например: вентилятор канальный">
 <div class="g"><div><label>Кол-во</label><input id="mq" type="text" inputmode="decimal" value="1"></div>
 <div><label>Единица</label><select id="mu"><option>шт</option><option>компл.</option><option>м.п.</option><option>кг</option></select></div></div>
 <div style="margin-top:10px"><label>Цена за единицу, ₽</label><input id="mp" type="text" inputmode="decimal" placeholder="0"></div>
 <div class="pv" id="mv"></div>
-<button class="b" id="madd">Добавить оборудование</button>
+<button class="b" id="madd">Добавить своё</button>
 </div>
 
 <div class="c">
@@ -92,6 +140,25 @@ input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10
 <p class="n">Размеры в мм, длина воздуховодов в м, остальные длины в мм. Площадь — наружная поверхность одного изделия × количество. Площади прямых участков, заглушек, переходов и отводов рассчитаны по ВСН 353-86. Отводы считаются вместе с прямыми «стаканами»; у прямоугольного отвода Ш — сторона в плоскости поворота, радиус шейки 150 мм. Площади врезок, тройников, зонтов и уток — по геометрическим формулам.</p>
 </div>
 </div>
+<section class="site" id="features"><div class="sw"><h2>Что умеет VENTInstaller</h2><div class="fg">
+<div class="fc"><b>Все основные изделия</b><p>Воздуховоды, отводы, переходы, врезки, тройники, заглушки, зонты и утки круглого и прямоугольного сечения.</p></div>
+<div class="fc"><b>Расчёт по нормативу</b><p>Прямые участки, заглушки, переходы и отводы считаются по таблицам и формулам ВСН 353-86.</p></div>
+<div class="fc"><b>Площадь и стоимость</b><p>Введите размеры, количество и цену: площадь и сумма считаются сразу. Цену можно задать за м² или за штуку.</p></div>
+<div class="fc"><b>Изоляция и свои позиции</b><p>Выбор изоляции Kflex, Пенафол или ПожИзол: её цена автоматически добавляется к основной. Любые свои позиции добавляются вручную.</p></div>
+<div class="fc"><b>PDF, Excel, мессенджеры</b><p>Итоговый список сохраняется в PDF и Excel, а в установленном приложении отправляется через меню «Поделиться».</p></div>
+<div class="fc"><b>Как обычное приложение</b><p>Устанавливается на телефон со своим значком и работает без интернета. Список хранится на вашем устройстве.</p></div>
+</div></div></section>
+<section class="site" id="install"><div class="sw"><h2>Установка на телефон</h2><div class="fg st">
+<div class="fc"><b>Android (Chrome)</b><ol><li>Откройте эту страницу в Chrome.</li><li>Нажмите ⋮ в углу браузера.</li><li>Выберите «Установить приложение».</li><li>Один раз откройте приложение с интернетом, дальше оно работает офлайн.</li></ol></div>
+<div class="fc"><b>iPhone (Safari)</b><ol><li>Откройте эту страницу в Safari.</li><li>Нажмите «Поделиться».</li><li>Выберите «На экран “Домой”».</li><li>Один раз откройте приложение с интернетом, дальше оно работает офлайн.</li></ol></div>
+</div></div></section>
+<section class="site" id="faq"><div class="sw"><h2>Частые вопросы</h2>
+<details><summary>По каким формулам идёт расчёт?</summary><p>Прямые участки, заглушки, переходы и отводы — по таблицам и формулам ВСН 353-86. Врезки, тройники, зонты и утки считаются по геометрическим формулам, поэтому результат может немного отличаться от других программ.</p></details>
+<details><summary>Где хранятся мои данные?</summary><p>Список работ и цены хранятся в памяти вашего телефона или браузера и никуда не отправляются. Если очистить данные браузера, список пропадёт, поэтому сохраняйте важные списки в PDF или Excel.</p></details>
+<details><summary>Нужен ли интернет?</summary><p>Только для первого открытия. После установки приложение работает без сети, включая выгрузку в PDF и Excel.</p></details>
+<details><summary>Как отправить список заказчику?</summary><p>Сохраните список в PDF или Excel, либо нажмите «Отправить PDF в мессенджер» в установленном приложении и выберите Telegram, WhatsApp или другое приложение.</p></details>
+</div></section>
+<footer class="site"><div class="sw">© 2026 VENTInstaller. Калькулятор для монтажников систем вентиляции.</div></footer>
 
 <script>
 var PI=Math.PI,sq=Math.sqrt,rad=function(x){return x*PI/180};
@@ -144,7 +211,18 @@ function money(x){return x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g," ").repla
 function num(x){return String(Math.round(x*100)/100).replace(".",",")}
 function pn(s){return parseFloat(String(s).replace(",","."))}
 function cost(r){return r.p*(r.u=="м²"?r.a:r.q)}
-var h="";G.slice(0,8).forEach(function(g,i){h+='<button class="i" data-i="'+i+'">'+svg(g.d)+g.g+'</button>'});$("p").innerHTML=h;
+var MI={
+rd:[["b","path",'d="M14 18H46V46H14A8 14 0 0 1 14 18Z"'],["k","path",'d="M24 18.5V45.5M36 18.5V45.5"'],["h","path",'d="M17 24H43"'],["d","ellipse",'cx="46" cy="32" rx="8" ry="14"']],
+bd:[["b","path",'d="M6 41H30A8 8 0 0 0 38 33V8H56V33A26 26 0 0 1 30 59H6Z"'],["h","path",'d="M10 46H30A12 12 0 0 0 42 34V14"'],["d","ellipse",'cx="6" cy="50" rx="3.5" ry="9"'],["d","ellipse",'cx="47" cy="8" rx="9" ry="3.5"']],
+rx:[["b","path",'d="M14 15L50 23V41L14 49A5 17 0 0 1 14 15Z"'],["k","path",'d="M30 19V45"'],["h","path",'d="M17 23L47 28"'],["d","ellipse",'cx="50" cy="32" rx="4" ry="9"']],
+tp:[["b","path",'d="M6 36H56V58H6Z"'],["d","ellipse",'cx="56" cy="47" rx="4" ry="11"'],["h","path",'d="M10 42H50"'],["b","path",'d="M27 24V37H37V24Z"'],["k","ellipse",'cx="32" cy="36" rx="8" ry="2.4"'],["l","ellipse",'cx="32" cy="24" rx="12" ry="4"'],["d","ellipse",'cx="32" cy="24" rx="6.5" ry="2.4"']],
+tr:[["b","path",'d="M4 40H18Q22 40 22 36V10H42V36Q42 40 46 40H60V60H4Z"'],["d","ellipse",'cx="4" cy="50" rx="3" ry="10"'],["d","ellipse",'cx="60" cy="50" rx="3" ry="10"'],["d","ellipse",'cx="32" cy="10" rx="10" ry="3.5"'],["h","path",'d="M8 45H56M27 15V33"']],
+cp:[["b","path",'d="M12 26V36A20 12 0 0 0 52 36V26Z"'],["l","ellipse",'cx="32" cy="26" rx="20" ry="12"'],["k","ellipse",'cx="32" cy="26" rx="12" ry="7"'],["d","ellipse",'cx="32" cy="26" rx="3" ry="1.8"']],
+hd:[["l","path",'d="M22 24L28 20H48L42 24Z"'],["m","path",'d="M42 24L48 20L62 42L56 46Z"'],["l","path",'d="M29 22V9H41V22A6 2.2 0 0 1 29 22Z"'],["d","ellipse",'cx="35" cy="9" rx="6" ry="2.2"'],["k","path",'d="M29 15H41"'],["b","path",'d="M22 24H42L56 46H8Z"'],["l","path",'d="M8 46H56L58 50H6Z"'],["k","path",'d="M15 38H49M12 42H52"'],["h","path",'d="M25 28L16 40"']],
+dk:[["b","path",'d="M4 10H20L44 30H60V48H44L20 28H4Z"'],["d","ellipse",'cx="4" cy="19" rx="3" ry="9"'],["d","ellipse",'cx="60" cy="39" rx="3" ry="9"'],["h","path",'d="M7 15H20L44 35H57"']]
+},MG={"Воздуховод":"rd","Отвод":"bd","Переход":"rx","Врезка":"tp","Тройник":"tr","Заглушка":"cp","Зонт":"hd","Утка":"dk"};
+function msvg(n){return '<svg viewBox="0 0 64 64">'+MI[MG[n]].map(function(e){return '<'+e[1]+' class="m'+e[0]+'" '+e[2]+'/>'}).join("")+'</svg>'}
+var h="";G.slice(0,8).forEach(function(g,i){h+='<button class="i" data-i="'+i+'">'+msvg(g.g)+g.g+'</button>'});$("p").innerHTML=h;
 function build(){
  var g=G[gi],v=g.v[vi],o="";
  document.querySelectorAll(".i").forEach(function(b){b.classList.toggle("on",+b.dataset.i==gi)});
@@ -159,13 +237,13 @@ function build(){
  document.querySelectorAll("#pu button").forEach(function(b){b.classList.toggle("on",b.dataset.u==pu)});
  prev()}
 function vals(){var v={},ok=true;document.querySelectorAll("#f input,#f select").forEach(function(e){var x=pn(e.value);if(!(x>0))ok=false;v[e.dataset.k]=x});return ok?v:null}
-function calc(){var v=vals();if(!v)return null;var d=G[gi].v[vi],q=pn($("q").value)||0,p=pn($("pr").value)||0;
+function calc(){var v=vals();if(!v)return null;var d=G[gi].v[vi],q=pn($("q").value)||0,pi=isp(),p=(pn($("pr").value)||0)+pi;
  var s=szs(d,v);
- return{g:gi,v:vi,s:s,q:q,p:p,u:pu,a:d.a(v)*q,ln:d.f.indexOf("Lm")>=0?v.Lm:0,iso:isl}}
+ return{g:gi,v:vi,s:s,q:q,p:p,u:pu,a:d.a(v)*q,ln:d.f.indexOf("Lm")>=0?v.Lm:0,iso:isl,pi:pi}}
 function prev(){var r=calc();$("pv").innerHTML=r?"S = <b>"+f2(r.a)+" м²</b><br>Стоимость: <b>"+money(cost(r))+"</b>":"Заполните размеры"}
 function draw(){var h="",S=0,A=0;
  list.forEach(function(r,i){var c=cost(r),g=G[r.g],ln=r.ln||0;S+=c;A+=r.a;
-  h+='<tr><td>'+g.g+" "+g.v[r.v].n.toLowerCase()+" "+esc(r.s)+(r.iso?", изоляция "+esc(r.iso):"")+'<br><small>'+money(r.p)+" за "+r.u+'</small></td><td>'+(ln>0?f2(ln):"—")+'</td><td>'+num(r.q)+" "+(r.g==8?r.u:"шт")+'</td><td>'+(r.a>0?f2(r.a):"—")+'</td><td><b>'+money(c)+'</b></td><td><button class="x" data-i="'+i+'">×</button></td></tr>'});
+  h+='<tr><td>'+(r.g==8?esc(r.s):g.g+" "+g.v[r.v].n.toLowerCase()+" "+esc(r.s))+(r.iso?", изоляция "+esc(r.iso):"")+'<br><small>'+money(r.p)+" за "+r.u+(r.pi>0?" (в т.ч. изоляция "+money(r.pi)+")":"")+'</small></td><td>'+(ln>0?f2(ln):"—")+'</td><td>'+num(r.q)+" "+(r.g==8?r.u:"шт")+'</td><td>'+(r.a>0?f2(r.a):"—")+'</td><td><b>'+money(c)+'</b></td><td><button class="x" data-i="'+i+'">×</button></td></tr>'});
  $("rows").innerHTML=h?'<div class="sc"><table class="lt"><thead><tr><th>Изделие</th><th>Длина, м</th><th>Кол-во</th><th>Площадь, м²</th><th>Сумма</th><th></th></tr></thead><tbody>'+h+'</tbody></table></div>':'<div class="e">Список пуст. Добавьте выполненные работы.</div>';
  $("ta").innerHTML=list.length?"<span>Общая площадь</span><span>"+f2(A)+" м²</span>":"";
  $("tot").innerHTML=list.length?"<span>Итого</span><span>"+money(S)+"</span>":"";
@@ -174,7 +252,7 @@ var act="",HF=[];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function kind(){var g=G[gi].g;return g=="Воздуховод"?"pipe":g=="Врезка"?(vi<2?"pipe":"red"):g=="Отвод"?"bend":g=="Переход"?"red":g=="Тройник"?"tee":g=="Заглушка"?"cap":g=="Зонт"?(vi?"umbW":"umbI"):"duck"}
 function dm(k,x1,y1,x2,y2,tx,ty){if(HF.indexOf(k)<0)return"";var on=act==k,c=on?"var(--ac)":"var(--mu)";
- return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" style="stroke:'+c+';stroke-width:'+(on?3:1.5)+'"'+(on?'':' stroke-dasharray="4 3"')+'/><text x="'+tx+'" y="'+ty+'" style="fill:'+c+'" font-size="'+(on?16:13)+'" font-weight="'+(on?700:400)+'" text-anchor="middle">'+K[k][1]+'</text>'}
+ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" style="stroke:'+c+';stroke-width:'+(on?3:1.5)+'"'+(on?'':' stroke-dasharray="4 3"')+'/><text x="'+tx+'" y="'+ty+'" style="fill:'+c+'" font-size="'+(on?18:14)+'" font-weight="'+(on?700:400)+'" text-anchor="middle">'+K[k][1]+'</text>'}
 function xs(cx,cy,sc,s){var o="";
  if(s.t=="r"){var r=18*sc;o='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="currentColor" stroke-width="2"/>'+dm(s.k,cx-r,cy,cx+r,cy,cx,cy-r-5)}
  else{var w=48*sc,h=(s.v?30:12)*sc,x=cx-w/2,y=cy-h/2;
@@ -190,7 +268,7 @@ function img(){
    e=function(on,d){return '<path d="'+d+'" fill="none" style="stroke:'+(on?"var(--ac)":"currentColor")+';stroke-width:'+(on?4:2)+'"/>'};
   o=e(0,"M30 35L165 48M30 95L165 82")+e(a=="L","M30 35V95")+e(a=="R","M165 48V82")+dm(L,30,108,165,108,98,124)}
  else if(k=="tee")o='<path'+st+' d="M15 70H70V20H100V70H175M15 100H175M15 70V100M175 70V100"/>'+dm("L1",15,112,175,112,95,128)+dm("L2",118,20,118,70,134,50);
- else if(k=="bend"){var on=act=="U";o='<path'+st+' d="M20 90H65a20 20 0 0 0 20-20V15M20 110H65a40 40 0 0 0 40-40V15M20 90v20M85 15h20"/><path d="M65 56A14 14 0 0 1 79 70" fill="none" style="stroke:'+(on?"var(--ac)":"var(--mu)")+';stroke-width:'+(on?3:1.5)+'"/><text x="50" y="58" style="fill:'+(on?"var(--ac)":"var(--mu)")+'" font-size="'+(on?16:13)+'" font-weight="'+(on?700:400)+'" text-anchor="middle">У</text>'}
+ else if(k=="bend"){var on=act=="U";o='<path'+st+' d="M20 90H65a20 20 0 0 0 20-20V15M20 110H65a40 40 0 0 0 40-40V15M20 90v20M85 15h20"/><path d="M65 56A14 14 0 0 1 79 70" fill="none" style="stroke:'+(on?"var(--ac)":"var(--mu)")+';stroke-width:'+(on?3:1.5)+'"/><text x="50" y="58" style="fill:'+(on?"var(--ac)":"var(--mu)")+'" font-size="'+(on?18:14)+'" font-weight="'+(on?700:400)+'" text-anchor="middle">У</text>'}
  else if(k=="umbI")o='<path'+st+' d="M25 95H165L125 45H65zM65 45V20H125V45"/>'+dm("HZ",180,45,180,95,192,74);
  else if(k=="umbW")o='<path'+st+' d="M30 15V100H150V72z"/>'+dm("H",16,15,16,100,10,62)+dm("W",30,112,150,112,90,128)+dm("P",164,72,164,100,176,90);
  else if(k=="duck")o='<path'+st+' d="M15 30H55L135 70H175M15 55H55L135 95H175"/>'+dm("L",55,108,135,108,95,124)+dm("C",186,42,186,82,198,66);
@@ -201,7 +279,7 @@ function img(){
  if(k=="cap"||(k=="pipe"&&g=="Воздуховод"))o=S.map(function(s){return xs(150,62,1.8,s)}).join("");
  else if(S.length==1)o+=xs(245,66,1,S[0]);
  else S.forEach(function(s,i){o+=xs(245,i?92:32,1,s)});
- o+='<text x="6" y="14" style="fill:var(--ac)" font-size="12" font-weight="700">'+(K[act]?K[act][0]:"")+'</text>';
+ o+='<text x="6" y="14" style="fill:var(--ac)" font-size="15" font-weight="700">'+(K[act]?K[act][0]:"")+'</text>';
  $("im").innerHTML='<svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">'+o+'</svg>'}
 function mprev(){var q=pn($("mq").value)||0,p=pn($("mp").value)||0;$("mv").innerHTML="Стоимость: <b>"+money(q*p)+"</b>"}
 $("mq").oninput=mprev;$("mp").oninput=mprev;mprev();
@@ -215,14 +293,16 @@ function szs(d,v){var f=d.f,g=G[gi].g,sk={},sec=[],oth=[];
  return sec.join(g=="Тройник"?"/":"→")+(oth.length?(sec.length?" ":"")+oth.join(" "):"")}
 var isl="";
 var ISO=[["Kflex",'<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="12"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8"/>'],["Пенафол",'<path d="M8 22l24-12 24 12-24 12zM8 32l24 12 24-12M8 42l24 12 24-12"/>'],["ПожИзол",'<path d="M32 6c5 11 16 15 16 30a16 16 0 0 1-32 0c0-9 5-12 7-19 3 5 5 7 9 5-3-7-3-11 0-16z"/>']];
-$("isb").innerHTML=ISO.map(function(x){return '<button data-n="'+x[0]+'">'+svg(x[1])+x[0]+'</button>'}).join("");
-document.querySelectorAll("#isb button").forEach(function(b){b.onclick=function(){isl=isl==b.dataset.n?"":b.dataset.n;document.querySelectorAll("#isb button").forEach(function(x){x.classList.toggle("on",x.dataset.n==isl)})}});
+$("isb").innerHTML=ISO.map(function(x){return '<div class="ic"><button data-n="'+x[0]+'">'+svg(x[1])+x[0]+'</button><input class="ip" data-n="'+x[0]+'" type="text" inputmode="decimal" placeholder="+ ₽" value="'+(pr["iso_"+x[0]]||"")+'"></div>'}).join("");
+document.querySelectorAll("#isb button").forEach(function(b){b.onclick=function(){isl=isl==b.dataset.n?"":b.dataset.n;document.querySelectorAll("#isb button").forEach(function(x){x.classList.toggle("on",x.dataset.n==isl)});prev()}});
+document.querySelectorAll("#isb .ip").forEach(function(e){e.oninput=function(){pr["iso_"+e.dataset.n]=e.value;save();prev()}});
+function isp(){if(!isl)return 0;var e=document.querySelector('#isb .ip[data-n="'+isl+'"]');return e?pn(e.value)||0:0}
 document.querySelectorAll(".i").forEach(function(b){b.onclick=function(){gi=+b.dataset.i;vi=0;build()}});
 document.querySelectorAll("#pu button").forEach(function(b){b.onclick=function(){pu=b.dataset.u;document.querySelectorAll("#pu button").forEach(function(x){x.classList.toggle("on",x.dataset.u==pu)});prev()}});
 $("q").oninput=prev;$("pr").oninput=prev;
-$("add").onclick=function(){var r=calc();if(!r||!(r.q>0))return;list.push(r);pr[gi+"_"+vi]={p:r.p,u:r.u};save();draw();$("q").value=1;document.querySelectorAll("#f input").forEach(function(e){e.value=""});prev()};
+$("add").onclick=function(){var r=calc();if(!r||!(r.q>0))return;list.push(r);pr[gi+"_"+vi]={p:Math.round((r.p-(r.pi||0))*100)/100,u:r.u};save();draw();$("q").value=1;document.querySelectorAll("#f input").forEach(function(e){e.value=""});prev()};
 $("clr").onclick=function(){var b=$("clr");if(b.dataset.a){list=[];save();draw();b.textContent="Очистить список";delete b.dataset.a}else{b.dataset.a=1;b.textContent="Нажмите ещё раз для очистки"}};
-$("cp").onclick=function(){var S=0,A=0,t=list.map(function(r,i){var c=cost(r),g=G[r.g];S+=c;A+=r.a;return(i+1)+". "+g.g+" "+g.v[r.v].n.toLowerCase()+" "+r.s+(r.iso?", изоляция "+r.iso:"")+(r.ln>0?", длина "+f2(r.ln)+" м":"")+" — "+num(r.q)+" "+(r.g==8?r.u:"шт")+(r.a>0?", "+f2(r.a)+" м²":"")+", "+money(c)}).join("\n")+"\nПлощадь: "+f2(A)+" м²\nИтого: "+money(S);
+$("cp").onclick=function(){var S=0,A=0,t=list.map(function(r,i){var c=cost(r),g=G[r.g];S+=c;A+=r.a;return(i+1)+". "+(r.g==8?r.s:g.g+" "+g.v[r.v].n.toLowerCase()+" "+r.s)+(r.iso?", изоляция "+r.iso:"")+(r.ln>0?", длина "+f2(r.ln)+" м":"")+" — "+num(r.q)+" "+(r.g==8?r.u:"шт")+(r.a>0?", "+f2(r.a)+" м²":"")+", "+money(c)}).join("\n")+"\nПлощадь: "+f2(A)+" м²\nИтого: "+money(S);
  try{navigator.clipboard.writeText(t).then(function(){$("cp").textContent="Скопировано ✓"},function(){$("cp").textContent="Не удалось скопировать"})}catch(e){$("cp").textContent="Не удалось скопировать"}
  setTimeout(function(){$("cp").textContent="Скопировать список"},1800)};
 var dl={save:function(o){return new Promise(function(res,rej){
@@ -232,7 +312,7 @@ var dl={save:function(o){return new Promise(function(res,rej){
  var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);res({status:"saved"})})}};
 $("dl").style.display="grid";
 function stamp(){return new Date().toLocaleDateString("ru-RU")}
-function rowsData(){return list.map(function(r,i){var g=G[r.g];return{n:i+1,t:g.g+" "+g.v[r.v].n.toLowerCase(),s:r.s+(r.iso?", изоляция "+r.iso:""),l:r.ln||0,q:r.q,a:r.a,p:r.p,u:r.u,c:cost(r)}})}
+function rowsData(){return list.map(function(r,i){var g=G[r.g];return{n:i+1,t:r.g==8?r.s:g.g+" "+g.v[r.v].n.toLowerCase(),s:r.g==8?"":r.s+(r.iso?", изоляция "+r.iso:""),l:r.ln||0,q:r.q,a:r.a,p:r.p,u:r.u,c:cost(r)}})}
 function say(id,t,back){var b=$(id);b.textContent=t;setTimeout(function(){b.textContent=back},2200)}
 function send(id,back,name,data,ok){if(!dl)return say(id,"Не удалось сохранить",back);dl.save({filename:name,data:data}).then(function(){say(id,ok||"Готово ✓",back)},function(e){say(id,e&&e.code=="declined"?"Отменено":"Не удалось сохранить",back)})}
 $("xl").onclick=function(){var b="Скачать Excel";
